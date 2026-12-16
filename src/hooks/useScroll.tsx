@@ -1,18 +1,18 @@
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 
 export const useScroll = (id: string, init: boolean = true) => {
-    const scrollTo = () => {
+    const scrollTo = useCallback(() => {
         const element = document.getElementById(id);
-        if(element) element.scrollIntoView({ behavior: 'smooth' });
-    }
+        if (element) element.scrollIntoView({ behavior: 'smooth' });
+    }, [id]);
 
     const scrollTop = () => {
-        window.scrollTo(0,0);
-    }
+        window.scrollTo(0, 0);
+    };
 
     useEffect(() => {
-        if(init) scrollTo();
-    }, []);
+        if (init) scrollTo();
+    }, [init, scrollTo]);
 
-    return { scrollTo, scrollTop }
-}
+    return { scrollTo, scrollTop };
+};

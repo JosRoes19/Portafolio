@@ -1,12 +1,12 @@
-import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { arrow_right } from '../../data/img/img-data';
 import useMobile from '../../hooks/useMobile';
 import './btnLined.scss';
-import { useRef } from 'react';
 
-interface BtnOultinedProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface BtnLinedProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     text: string;
+    loadingText?: string;
     noIcon?: boolean;
     to?: string;
     customIcon?: { url: string; alt: string };
@@ -77,6 +77,7 @@ const RightElement = ({ loading, noIcon, hover, hoverIcon, customIcon, asFocused
 
 export const BtnLined = ({ 
     text, 
+    loadingText,
     onClick,
     to,
     noIcon, 
@@ -93,18 +94,19 @@ export const BtnLined = ({
     loading = false,
     loaderColor,
     disabled,
+    onMouseEnter,
+    onMouseLeave,
     ...props
-}: BtnOultinedProps) => {
-    const { t } = useTranslation();
+}: BtnLinedProps) => {
     const navigate = useNavigate();
     const { isMobile } = useMobile();
     const width = (isMobile ? customMobileWidth : customWidth) ?? "fit-content";
     const height = (isMobile ? customMobileHeight : customHeight) ?? "fit-content";
-    const hoverRef = useRef(false);
+    const [hover, setHover] = useState(false);
 
     const getLoaderColor = () => {
         if (loaderColor) return loaderColor;
-        if (hoverRef.current && !asFocused) {
+        if (hover && !asFocused) {
             return hoverColor ?? (BLACKS.includes(customColor ?? "#ffffff") ? "#ffffff" : "#000000");
         }
         return customColor ?? "#ffffff";
@@ -118,8 +120,6 @@ export const BtnLined = ({
             onClick(e);
         }
     };
-
-    const hover = hoverRef.current;
 
     const sharedProps = {
         className: `component-btn-lined ${asFocused ? 'as-focuse' : ''} ${loading ? 'loading' : ''} ${className ?? ''}`,
@@ -137,11 +137,17 @@ export const BtnLined = ({
 
     return (
         <button
-            onMouseEnter={() => { hoverRef.current = true; }}
-            onMouseLeave={() => { hoverRef.current = false; }}
             {...sharedProps}
+            onMouseEnter={(e) => {
+                setHover(true);
+                onMouseEnter?.(e);
+            }}
+            onMouseLeave={(e) => {
+                setHover(false);
+                onMouseLeave?.(e);
+            }}
         >
-            <span>{loading ? t('contact.form.sending') : text}</span>
+            <span>{loading ? (loadingText ?? text) : text}</span>
             <RightElement 
                 loading={loading}
                 noIcon={noIcon}

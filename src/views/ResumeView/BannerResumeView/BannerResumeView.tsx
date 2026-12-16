@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import useMobile from "../../../hooks/useMobile";
 import Animator from "../../../components/Animator/Animator";
 import { BtnLined } from "../../../components/BtnLined/BtnLined";
 import { arrow_right_white, ReactLogo, AngularLogo, LaravelLogo, NodeJsLogo, MySql, linkedin_withe, location_icon, email_icon, gitHubLogo, download_icon, MoodleLogo } from '../../../data/img/img-data';
@@ -7,7 +6,6 @@ import './BannerResumeView.scss';
 
 export const BannerResumeView = () => {
     const { t } = useTranslation();
-    const { isMobile } = useMobile();
 
     // Obtener datos de traducción
     const skills = t('resume.skills.list', { returnObjects: true }) as Array<{ name: string; level: number }>;
@@ -26,7 +24,7 @@ export const BannerResumeView = () => {
     }>;
 
     // Mapeo de iconos para tech stack
-    const techStackIcons: { [key: string]: any } = {
+    const techStackIcons: Record<string, { url: string; alt: string }> = {
         "React": ReactLogo,
         "Angular": AngularLogo,
         "Laravel": LaravelLogo,

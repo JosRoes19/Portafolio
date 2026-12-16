@@ -10,8 +10,6 @@ export const Footer = () => {
     const { t } = useTranslation();
     const { isMobile } = useMobile();
 
-    const redirectToExternalLink = (href: string) => window.open(href, '_blank');
-
     // Si no estás en estas rutas, muestra el footer
     if (location.pathname.startsWith("/contact")) {
         return null;

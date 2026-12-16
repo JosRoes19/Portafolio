@@ -4,6 +4,7 @@ import { language_es } from './translate/es';
 import { language_en } from './translate/en';
 
 const lang = localStorage.getItem("localStorage_language") || "es";
+document.documentElement.lang = lang;
 
 i18n
     .use(initReactI18next)

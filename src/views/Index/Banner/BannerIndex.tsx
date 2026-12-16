@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import useMobile from "../../../hooks/useMobile";
 import Animator from "../../../components/Animator/Animator";
 import './banner-index.scss';
 import { BtnLined } from "../../../components/BtnLined/BtnLined";
@@ -8,7 +7,6 @@ import { arrow_right_white, ReactLogo, LaravelLogo, AngularLogo, NodeJsLogo, Moo
 
 export const BannerIndex = () => {
     const { t } = useTranslation();
-    const { isMobile } = useMobile();
 
     const technologies = [
         {name: "React", icon: ReactLogo},

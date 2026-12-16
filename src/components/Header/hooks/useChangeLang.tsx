@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { flag_mx, flag_usa  } from '../../../data/img/img-data'; //icons
 
-const LANGS: { [key: string]: any }  = {
+const LANGS: Record<string, { url: string; alt: string }> = {
     es: flag_mx,
     en: flag_usa
 }
@@ -16,6 +16,7 @@ export const useChangeLang = () => {
         if (!Object.keys(LANGS).includes(lang)) return;
         setFlag(LANGS[lang]);
         i18n.changeLanguage(lang);
+        document.documentElement.lang = lang;
         localStorage.setItem('localStorage_language', lang);
     };
 
