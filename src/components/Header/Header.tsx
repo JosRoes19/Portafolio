@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import useMobile from "../../hooks/useMobile";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { flag_mx, flag_usa, arrow_down_white, terminal_logo40x40, menu_mobil_white, gitHubLogo, linkedin} from "../../data/img/img-data" //icons
 import { useMenu } from './hooks/useMenu';
 import { useChangeLang } from "./hooks/useChangeLang";
@@ -8,12 +8,11 @@ import "./header_styles.scss";
 import Animator from "../Animator/Animator";
 
 export const Header = () => {
-    const navigate = useNavigate();
     const { t }  = useTranslation();
     const { isMobile } = useMobile();
     const { pathname } = useLocation();
     const { flag, changeLanguage } = useChangeLang();
-    const { visibleClass, openMenu, closeMenu, go } = useMenu();
+    const { visibleClass, openMenu, closeMenu } = useMenu();
     const isSelected = (to: string) => pathname === to ? ' selected' : '';
 
     return (

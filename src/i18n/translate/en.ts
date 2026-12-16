@@ -165,7 +165,8 @@ export const language_en = {
                nameRequired: "Name is required.",
                emailRequired: "Email is required.",
                emailInvalid: "Invalid email address.",
-               messageRequired: "Message is required."
+               messageRequired: "Message is required.",
+               submitFailed: "Could not send the message. Please try again later."
             }
          }
       }

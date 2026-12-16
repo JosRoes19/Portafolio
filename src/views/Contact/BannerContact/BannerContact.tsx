@@ -1,15 +1,12 @@
 import { useTranslation } from "react-i18next";
-import useMobile from "../../../hooks/useMobile";
 import Animator from "../../../components/Animator/Animator";
 import FormContact from "../FormContact/FormContact";
 import { CardsLined } from "../../../components/CardsLined/CardLined"
 import "./BannerContact.scss";
 import { gitHubLogo, linkedin } from "../../../data/img/img-data";
-import { redirect } from "react-router-dom";
 
 const BannerContact = () => {
     const { t } = useTranslation();
-    const { isMobile } = useMobile();
 
     const plataforms = [
         {name: "Linkedin", icon: linkedin, user: "@Josroes", redirect: "https://www.linkedin.com/in/josroes/"},

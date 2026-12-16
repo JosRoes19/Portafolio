@@ -26,7 +26,7 @@ export const useMenu = () => {
     }, [isVisible]);
 
     useEffect(() => {
-        if (isVisible) setIsVisible(false);
+        setIsVisible(false);
     }, [pathname]);
 
     return { closeMenu, openMenu, visibleClass, go };

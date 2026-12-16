@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import useMobile from "../../../hooks/useMobile";
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
+import { toast } from "react-toastify";
 import { BtnLined } from "../../../components/BtnLined/BtnLined";
 import { arrow_right_white, check_white } from "../../../data/img/img-data";
 import "./FormContact.scss";
@@ -22,7 +22,6 @@ interface FormErrors {
 
 const FormContact = () => {
     const { t } = useTranslation();
-    const { isMobile } = useMobile();
     const formRef = useRef<HTMLFormElement>(null);
     
     const [formData, setFormData] = useState<FormData>({
@@ -86,6 +85,8 @@ const FormContact = () => {
         
         if (Object.keys(newErrors).length > 0) {
             setErrors(newErrors);
+            const firstErrorField = Object.keys(newErrors)[0];
+            formRef.current?.querySelector<HTMLElement>(`[name="${firstErrorField}"]`)?.focus();
             return;
         }
         
@@ -133,6 +134,7 @@ const FormContact = () => {
             }
         } catch (error) {
             console.error('Error submitting form:', error);
+            toast.error(t('contact.form.placeholder.error.submitFailed'));
         } finally {
             setIsSubmitting(false);
         }
@@ -142,38 +144,90 @@ const FormContact = () => {
         <div className="form-contact-container">
             {!isSuccess ? (
                 <div className="form-contact-card">
-                    <form ref={formRef} onSubmit={handleSubmit}>
+                    <form ref={formRef} onSubmit={handleSubmit} noValidate>
                         <div className="form-contact-grid">
                             {/* Nombre */}
                             <div className="form-contact-field">
                                 <label htmlFor="name">{t('contact.form.name')} *</label>
-                                <input type="text" id="name" name="name" value={formData.name} onChange={updateField} placeholder={t('contact.form.placeholder.name')} disabled={isSubmitting} className={errors.name ? 'error' : ''} pattern="[A-Za-záéíóúüñÁÉÍÓÚÜÑ\s]+" title="Solo se permiten letras y espacios" />
-                                {errors.name && <span className="form-contact-error">{errors.name}</span>}
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    value={formData.name}
+                                    onChange={updateField}
+                                    placeholder={t('contact.form.placeholder.name')}
+                                    disabled={isSubmitting}
+                                    className={errors.name ? 'error' : ''}
+                                    autoComplete="name"
+                                    required
+                                    aria-invalid={Boolean(errors.name)}
+                                    aria-describedby={errors.name ? 'name-error' : undefined}
+                                />
+                                {errors.name && <span id="name-error" className="form-contact-error">{errors.name}</span>}
                             </div>
 
                             {/* Email */}
                             <div className="form-contact-field">
                                 <label htmlFor="email">{t('contact.form.email')} *</label>
-                                <input type="email" id="email" name="email" value={formData.email} onChange={updateField} placeholder={t('contact.form.placeholder.email')} disabled={isSubmitting} className={errors.email ? 'error' : ''} pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Ingresa un email válido (ejemplo@dominio.com)" />
-                                {errors.email && <span className="form-contact-error">{errors.email}</span>}
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    value={formData.email}
+                                    onChange={updateField}
+                                    placeholder={t('contact.form.placeholder.email')}
+                                    disabled={isSubmitting}
+                                    className={errors.email ? 'error' : ''}
+                                    autoComplete="email"
+                                    autoCorrect="off"
+                                    autoCapitalize="none"
+                                    spellCheck={false}
+                                    required
+                                    aria-invalid={Boolean(errors.email)}
+                                    aria-describedby={errors.email ? 'email-error' : undefined}
+                                />
+                                {errors.email && <span id="email-error" className="form-contact-error">{errors.email}</span>}
                             </div>
 
                             {/* Teléfono */}
                             <div className="form-contact-field">
                                 <label htmlFor="phone">{t('contact.form.phone') || "Teléfono"}</label>
-                                <input type="tel" id="phone" name="phone" value={formData.phone} onChange={updateField} placeholder={t('contact.form.placeholder.phone')} disabled={isSubmitting} maxLength={15} pattern="[0-9]+" title="Solo se permiten números" />
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    value={formData.phone}
+                                    onChange={updateField}
+                                    placeholder={t('contact.form.placeholder.phone')}
+                                    disabled={isSubmitting}
+                                    maxLength={15}
+                                    autoComplete="tel"
+                                    inputMode="tel"
+                                />
                             </div>
 
                             {/* Mensaje */}
                             <div className="form-contact-field full-width">
                                 <label htmlFor="message">{t('contact.form.message') || "Mensaje"} *</label>
-                                <textarea id="message" name="message" value={formData.message} onChange={updateField} placeholder={t('contact.form.placeholder.message')} disabled={isSubmitting} rows={5} className={errors.message ? 'error' : ''} />
-                                {errors.message && <span className="form-contact-error">{errors.message}</span>}
+                                <textarea
+                                    id="message"
+                                    name="message"
+                                    value={formData.message}
+                                    onChange={updateField}
+                                    placeholder={t('contact.form.placeholder.message')}
+                                    disabled={isSubmitting}
+                                    rows={5}
+                                    className={errors.message ? 'error' : ''}
+                                    required
+                                    aria-invalid={Boolean(errors.message)}
+                                    aria-describedby={errors.message ? 'message-error' : undefined}
+                                />
+                                {errors.message && <span id="message-error" className="form-contact-error">{errors.message}</span>}
                             </div>
                         </div>
 
                         <div className="form-contact-button">
-                            <BtnLined type="submit" text={isSubmitting ? t('contact.form.sending') : t('contact.form.submit')} customColor="#9AF5FE" customIcon={arrow_right_white} disabled={isSubmitting} className="form-contact-submit-btn" />
+                            <BtnLined type="submit" text={t('contact.form.submit')} loading={isSubmitting} loadingText={t('contact.form.sending')} customColor="#9AF5FE" customIcon={arrow_right_white} disabled={isSubmitting} className="form-contact-submit-btn" />
                         </div>
                     </form>
                 </div>
